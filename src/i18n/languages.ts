@@ -1,4 +1,4 @@
-/** BCP-47 language options. UI strings are translated on demand and cached per locale. */
+/** BCP-47 language options. Dynamic AI translation is cached locally per language. */
 export const SUPPORTED_LANGUAGES = [
   {
     "code": "ar",
@@ -367,8 +367,300 @@ export const SUPPORTED_LANGUAGES = [
   {
     "code": "be",
     "name": "Беларуская"
+  },
+  {
+    "code": "aa",
+    "name": "AA"
+  },
+  {
+    "code": "ab",
+    "name": "AB"
+  },
+  {
+    "code": "ae",
+    "name": "AE"
+  },
+  {
+    "code": "ak",
+    "name": "AK"
+  },
+  {
+    "code": "an",
+    "name": "AN"
+  },
+  {
+    "code": "av",
+    "name": "AV"
+  },
+  {
+    "code": "ay",
+    "name": "AY"
+  },
+  {
+    "code": "bi",
+    "name": "BI"
+  },
+  {
+    "code": "bm",
+    "name": "BM"
+  },
+  {
+    "code": "br",
+    "name": "BR"
+  },
+  {
+    "code": "ch",
+    "name": "CH"
+  },
+  {
+    "code": "co",
+    "name": "CO"
+  },
+  {
+    "code": "cr",
+    "name": "CR"
+  },
+  {
+    "code": "cu",
+    "name": "CU"
+  },
+  {
+    "code": "cv",
+    "name": "CV"
+  },
+  {
+    "code": "dv",
+    "name": "DV"
+  },
+  {
+    "code": "ee",
+    "name": "EE"
+  },
+  {
+    "code": "fj",
+    "name": "FJ"
+  },
+  {
+    "code": "fo",
+    "name": "FO"
+  },
+  {
+    "code": "fy",
+    "name": "FY"
+  },
+  {
+    "code": "gd",
+    "name": "GD"
+  },
+  {
+    "code": "gn",
+    "name": "GN"
+  },
+  {
+    "code": "gv",
+    "name": "GV"
+  },
+  {
+    "code": "ho",
+    "name": "HO"
+  },
+  {
+    "code": "ia",
+    "name": "IA"
+  },
+  {
+    "code": "ie",
+    "name": "IE"
+  },
+  {
+    "code": "ik",
+    "name": "IK"
+  },
+  {
+    "code": "io",
+    "name": "IO"
+  },
+  {
+    "code": "iu",
+    "name": "IU"
+  },
+  {
+    "code": "jv",
+    "name": "JV"
+  },
+  {
+    "code": "kg",
+    "name": "KG"
+  },
+  {
+    "code": "ki",
+    "name": "KI"
+  },
+  {
+    "code": "kj",
+    "name": "KJ"
+  },
+  {
+    "code": "kr",
+    "name": "KR"
+  },
+  {
+    "code": "ks",
+    "name": "KS"
+  },
+  {
+    "code": "ku",
+    "name": "KU"
+  },
+  {
+    "code": "kv",
+    "name": "KV"
+  },
+  {
+    "code": "kw",
+    "name": "KW"
+  },
+  {
+    "code": "lg",
+    "name": "LG"
+  },
+  {
+    "code": "li",
+    "name": "LI"
+  },
+  {
+    "code": "ln",
+    "name": "LN"
+  },
+  {
+    "code": "lu",
+    "name": "LU"
+  },
+  {
+    "code": "mg",
+    "name": "MG"
+  },
+  {
+    "code": "mh",
+    "name": "MH"
+  },
+  {
+    "code": "mi",
+    "name": "MI"
+  },
+  {
+    "code": "na",
+    "name": "NA"
+  },
+  {
+    "code": "nd",
+    "name": "ND"
+  },
+  {
+    "code": "ng",
+    "name": "NG"
+  },
+  {
+    "code": "nv",
+    "name": "NV"
+  },
+  {
+    "code": "ny",
+    "name": "NY"
+  },
+  {
+    "code": "oc",
+    "name": "OC"
+  },
+  {
+    "code": "oj",
+    "name": "OJ"
+  },
+  {
+    "code": "os",
+    "name": "OS"
+  },
+  {
+    "code": "pi",
+    "name": "PI"
+  },
+  {
+    "code": "qu",
+    "name": "QU"
+  },
+  {
+    "code": "rm",
+    "name": "RM"
+  },
+  {
+    "code": "rn",
+    "name": "RN"
+  },
+  {
+    "code": "rw",
+    "name": "RW"
+  },
+  {
+    "code": "sa",
+    "name": "SA"
+  },
+  {
+    "code": "sc",
+    "name": "SC"
+  },
+  {
+    "code": "se",
+    "name": "SE"
+  },
+  {
+    "code": "sg",
+    "name": "SG"
+  },
+  {
+    "code": "sn",
+    "name": "SN"
+  },
+  {
+    "code": "su",
+    "name": "SU"
+  },
+  {
+    "code": "to",
+    "name": "TO"
+  },
+  {
+    "code": "ts",
+    "name": "TS"
+  },
+  {
+    "code": "tw",
+    "name": "TW"
+  },
+  {
+    "code": "ty",
+    "name": "TY"
+  },
+  {
+    "code": "ve",
+    "name": "VE"
+  },
+  {
+    "code": "vo",
+    "name": "VO"
+  },
+  {
+    "code": "wa",
+    "name": "WA"
+  },
+  {
+    "code": "wo",
+    "name": "WO"
+  },
+  {
+    "code": "za",
+    "name": "ZA"
   }
 ] as const;
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number]['code'];
 export const RTL_LANGUAGES = new Set(['ar','he','fa','ur','ps','sd']);
-export const DEFAULT_LANGUAGE: SupportedLanguage = 'en';
+export const DEFAULT_LANGUAGE: SupportedLanguage = 'ar';
