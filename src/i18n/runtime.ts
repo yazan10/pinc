@@ -66,7 +66,7 @@ function collectTextNodes(): Text[] {
       const parent = node.parentElement;
       if (!parent || parent.closest('#ipanic-language-picker,script,style,textarea,pre,code,svg,[data-no-translate]')) return NodeFilter.FILTER_REJECT;
       const value = node.textContent?.trim() || '';
-      if (!value || !/\\p{L}/u.test(value) || value.length < 2) return NodeFilter.FILTER_REJECT;
+      if (!value || !/\p{L}/u.test(value) || value.length < 2) return NodeFilter.FILTER_REJECT;
       if (/^[\d\W_]+$/.test(value)) return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
     }
@@ -124,7 +124,7 @@ function install() {
   observer = new MutationObserver(() => {
     translateVisibleText();
   });
-  observer.observe(document.body, { childList:true, subtree:true, characterData:true });
+  observer.observe(document.body, { childList:true, subtree:true, characterData:false });
   const originalFetch = window.fetch.bind(window);
   window.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
