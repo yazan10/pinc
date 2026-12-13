@@ -1,5 +1,13 @@
 {
   "language": "اللغة",
+  "search": "ابحث عن لغة",
   "translating": "جارٍ تحميل الترجمة…",
-  "translationError": "تعذرت الترجمة؛ يتم عرض النص الأصلي."
+  "translationError": "تعذرت الترجمة؛ يتم عرض النص الأصلي.",
+  "navAnalyzer": "محلل السجلات",
+  "navCodes": "الأخطاء الشائعة",
+  "navSensors": "خريطة الحساسات",
+  "navSupport": "الدعم الفني",
+  "navHistory": "سجل الفحوصات",
+  "uploadBtn": "رفع ملف سجل (.ips)",
+  "analyzeBtn": "تحليل السجل وتشخيص العطل"
 }
