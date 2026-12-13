@@ -9,7 +9,6 @@ let pending = false;
 let observer: MutationObserver | null = null;
 
 const labels = SUPPORTED_LANGUAGES as readonly { code: string; name: string }[];
-const displayNames = (() => { try { return new Intl.DisplayNames([activeLanguage], { type: 'language' }); } catch { return null; } })();
 
 function applyDirection() {
   document.documentElement.lang = activeLanguage;
@@ -67,7 +66,7 @@ function collectTextNodes(): Text[] {
       const parent = node.parentElement;
       if (!parent || parent.closest('#ipanic-language-picker,script,style,textarea,pre,code,svg,[data-no-translate]')) return NodeFilter.FILTER_REJECT;
       const value = node.textContent?.trim() || '';
-      if (!value || !/[A-Za-zÀ-ž]/.test(value) || value.length < 2) return NodeFilter.FILTER_REJECT;
+      if (!value || !/\\p{L}/u.test(value) || value.length < 2) return NodeFilter.FILTER_REJECT;
       if (/^[\d\W_]+$/.test(value)) return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
     }
