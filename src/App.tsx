@@ -618,7 +618,7 @@ export default function App() {
     const reportLines = [
       '====================================================',
       'تقرير تشخيص أعطال الآيفون — منصة iPanic Lab',
-      'Developer Instagram: @yaz.salaq2 | Facebook: yazsalaq',
+      'Developer Instagram: @yaz.salaqq | Facebook: yazsalaq',
       '====================================================',
       `اسم الملف: ${analysisResult.fileName}`,
       `معرّف الحادثة: ${analysisResult.incidentId} | التاريخ والوقت المحلي للفحص: ${analysisResult.analyzedAt}`,
@@ -2084,16 +2084,37 @@ export default function App() {
                     <div>
                       <div className="text-xs font-bold text-slate-500">{t.devInstagram}</div>
                       <div className="text-base font-mono font-bold text-slate-950 mt-0.5">
-                        @yaz.salaq2
+                        @yaz.salaqq
                       </div>
                     </div>
                     <a
-                      href="https://instagram.com/yaz.salaq2"
+                      href="https://instagram.com/yaz.salaqq"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors whitespace-nowrap shrink-0"
                     >
                       <span>Instagram</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+
+                  {/* GitHub Card: yazsalaq */}
+                  <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-4">
+                    <div>
+                      <div className="text-xs font-bold text-slate-500">
+                        {lang === 'ar' ? 'حساب المطور على GitHub' : 'Developer GitHub'}
+                      </div>
+                      <div className="text-base font-mono font-bold text-slate-950 mt-0.5">
+                        yazsalaq
+                      </div>
+                    </div>
+                    <a
+                      href="https://github.com/yazsalaq"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-slate-900 rounded-lg hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <span>GitHub</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   </div>
@@ -2663,12 +2684,22 @@ export default function App() {
             <span aria-hidden="true">·</span>
             <span>Instagram:</span>
             <a
-              href="https://instagram.com/yaz.salaq2"
+              href="https://instagram.com/yaz.salaqq"
               target="_blank"
               rel="noopener noreferrer"
               className="font-mono font-bold text-blue-600 hover:underline"
             >
-              @yaz.salaq2
+              @yaz.salaqq
+            </a>
+            <span aria-hidden="true">·</span>
+            <span>GitHub:</span>
+            <a
+              href="https://github.com/yazsalaq"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono font-bold text-slate-900 hover:underline"
+            >
+              yazsalaq
             </a>
             <span aria-hidden="true">·</span>
             <span>Facebook:</span>
