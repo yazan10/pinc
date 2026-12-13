@@ -42,6 +42,7 @@ import {
 import { exportTechnicianWorksheetPdf } from './utils/pdfExporter';
 import { DiodeModeChart } from './components/DiodeModeChart';
 import { motion, AnimatePresence } from 'motion/react';
+import { SUPPORTED_LANGUAGES, RTL_LANGUAGES } from './i18n/languages';
 
 type ActiveSection = 'analyzer' | 'codes' | 'sensors' | 'support' | 'history' | 'admin';
 type LineFilterMode = 'all' | 'critical' | 'warning' | 'info';
@@ -283,8 +284,19 @@ const UI_TEXT = {
 };
 
 export default function App() {
-  const [lang, setLang] = useState<Language>('ar');
+  const [lang, setLang] = useState<Language>(() => (localStorage.getItem('ipaniclab.language') || 'ar') === 'ar' ? 'ar' : 'en');
+  const [selectedLanguage, setSelectedLanguage] = useState<string>(() => localStorage.getItem('ipaniclab.language') || 'ar');
+  const [languageMenuOpen, setLanguageMenuOpen] = useState(false);
+  const [languageSearch, setLanguageSearch] = useState('');
   const t = UI_TEXT[lang];
+  const chooseLanguage = (code: string) => {
+    setSelectedLanguage(code);
+    setLang(code === 'ar' ? 'ar' : 'en');
+    setLanguageMenuOpen(false);
+    setLanguageSearch('');
+    localStorage.setItem('ipaniclab.language', code);
+    window.dispatchEvent(new CustomEvent('ipanic-language-changed', { detail: { language: code } }));
+  };
 
   // Zero initial operations on startup — only Common Errors remain pre-loaded
   const [rawInput, setRawInput] = useState<string>('');
@@ -333,9 +345,20 @@ export default function App() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.documentElement.lang = lang;
-  }, [lang]);
+    document.documentElement.dir = RTL_LANGUAGES.has(selectedLanguage) ? 'rtl' : 'ltr';
+    document.documentElement.lang = selectedLanguage;
+  }, [lang, selectedLanguage]);
+
+  useEffect(() => {
+    const saved = localStorage.getItem('ipaniclab.language') || 'ar';
+    if (saved !== selectedLanguage) chooseLanguage(saved);
+  // initialize the language bridge once
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent('ipanic-language-changed', { detail: { language: selectedLanguage } }));
+  }, [lang, selectedLanguage]);
 
   useEffect(() => {
     const fadeTimer = window.setTimeout(() => {
@@ -994,6 +1017,59 @@ export default function App() {
           </button>
         </nav>
 
+        <div className="relative shrink-0">
+          <button
+            type="button"
+            aria-label={lang === 'ar' ? 'اختيار اللغة' : 'Choose language'}
+            aria-expanded={languageMenuOpen}
+            onClick={() => setLanguageMenuOpen((open) => !open)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-blue-300 hover:text-blue-600"
+          >
+            <Globe className="h-5 w-5" />
+          </button>
+          <AnimatePresence>
+            {languageMenuOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -8, scale: 0.98 }}
+                transition={{ duration: 0.16 }}
+                className={`absolute top-12 z-[80] w-72 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl ${lang === 'ar' ? 'left-0' : 'right-0'}`}
+              >
+                <div className="border-b border-slate-100 p-3">
+                  <div className="mb-2 flex items-center justify-between">
+                    <p className="text-sm font-bold text-slate-900">{lang === 'ar' ? 'لغة المنصة' : 'Platform language'}</p>
+                    <span className="text-[11px] text-slate-400">{SUPPORTED_LANGUAGES.length}</span>
+                  </div>
+                  <input
+                    value={languageSearch}
+                    onChange={(event) => setLanguageSearch(event.target.value)}
+                    placeholder={lang === 'ar' ? 'ابحث عن لغة...' : 'Search languages...'}
+                    className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-blue-400"
+                  />
+                </div>
+                <div className="max-h-64 overflow-y-auto overscroll-contain p-2">
+                  {SUPPORTED_LANGUAGES.filter((item) => item.name.toLowerCase().includes(languageSearch.toLowerCase()) || item.code.toLowerCase().includes(languageSearch.toLowerCase())).map((item) => (
+                    <button
+                      key={item.code}
+                      type="button"
+                      onClick={() => chooseLanguage(item.code)}
+                      className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-start text-sm transition-colors hover:bg-blue-50 ${selectedLanguage === item.code ? 'bg-blue-50 font-bold text-blue-700' : 'text-slate-700'}`}
+                    >
+                      <span>{item.name}</span>
+                      <span className="text-[10px] uppercase tracking-wide text-slate-400">{item.code}</span>
+                      {selectedLanguage === item.code && <Check className="h-4 w-4 text-blue-600" />}
+                    </button>
+                  ))}
+                </div>
+                <div className="border-t border-slate-100 px-3 py-2 text-[10px] leading-relaxed text-slate-400">
+                  {lang === 'ar' ? 'تُترجم النصوص تلقائياً عند توفر خدمة الترجمة.' : 'Text is translated automatically when the translation service is available.'}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
         {/* Zone 3: 1 primary action */}
         <div className="flex items-center shrink-0">
           <button
@@ -1125,14 +1201,6 @@ export default function App() {
                 <span>{t.clearBtn}</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => setLang((prev) => (prev === 'ar' ? 'en' : 'ar'))}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-bold text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <Globe className="w-4 h-4" />
-                <span>{t.langToggle}</span>
-              </button>
             </div>
           </div>
 
