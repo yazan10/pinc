@@ -34,7 +34,7 @@ function collectTextNodes(): Text[] {
       const parent = node.parentElement;
       if (!parent || parent.closest('script,style,textarea,pre,code,svg,[data-no-translate]')) return NodeFilter.FILTER_REJECT;
       const value = node.textContent?.trim() || '';
-      if (!value || !/\\p{L}/u.test(value) || value.length < 2 || /^[\\d\\W_]+$/.test(value)) return NodeFilter.FILTER_REJECT;
+      if (!value || !/\p{L}/u.test(value) || value.length < 2 || /^[\d\W_]+$/.test(value)) return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
     }
   });
@@ -108,7 +108,7 @@ function install() {
   const originalFetch = window.fetch.bind(window);
   window.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
-    if (/\\/api\\/(v1\\/analyze|ai\\/analyze)$/.test(url) && init?.body && typeof init.body === 'string') {
+    if (/\/api\/(v1\/analyze|ai\/analyze)$/.test(url) && init?.body && typeof init.body === 'string') {
       try {
         const payload = JSON.parse(init.body);
         payload.languageCode = activeLanguage;
