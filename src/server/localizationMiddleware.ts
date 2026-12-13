@@ -46,7 +46,7 @@ const languageNames: Record<string,string> = {
 };
 
 async function translateDiagnosis(diagnosis: any, languageCode: string) {
-  if (!diagnosis || languageCode === 'en') return diagnosis;
+  if (!diagnosis) return diagnosis;
   const language = languageNames[languageCode] || `the language with BCP-47 code ${languageCode}`;
   const translated = await askTranslator(
     `You are a professional Apple hardware diagnostics translator. Translate every human-readable value in the supplied JSON into ${language}. Keep the exact JSON structure and all keys unchanged. Preserve iPhone model identifiers, sensor codes (prs0, mic1, tg0b), IC names, board references, rail names, I2C/SPMI/PCIe identifiers, measurements, units, percentages, file names and model IDs exactly. Do not add or remove facts, do not change probabilities or electrical values, and do not invent repair instructions. Return only a JSON object. All user-facing diagnostic prose must be in ${language}.`,
@@ -70,7 +70,6 @@ export function createLocalizationMiddleware() {
         if (!languageCode || !Array.isArray(texts) || texts.length > 40) {
           return res.status(400).json({ error: 'languageCode and up to 40 texts are required.' });
         }
-        if (languageCode === 'en') return res.json({ translations: texts });
         const language = languageNames[languageCode] || `language code ${languageCode}`;
         const result = await askTranslator(
           `Translate each string in the JSON array into ${language}. Return exactly a JSON object with one property "translations", an array of strings in the same order and same length. Preserve technical identifiers, numbers, product names, URLs, code, and placeholders exactly. Translate naturally for a professional Apple iPhone repair diagnostics platform. Do not explain.`,
