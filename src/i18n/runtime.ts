@@ -77,7 +77,7 @@ function collectTextNodes(): Text[] {
 }
 
 async function translateBatch(nodes: Text[]) {
-  if (activeLanguage === 'en') return;
+
   const source = nodes.map((node) => {
     if (!originals.has(node)) originals.set(node, node.textContent || '');
     return originals.get(node) || '';
@@ -108,7 +108,7 @@ async function translateBatch(nodes: Text[]) {
 }
 
 function translateVisibleText() {
-  if (pending || activeLanguage === 'en') return;
+  if (pending) return;
   pending = true;
   requestAnimationFrame(async () => {
     const nodes = collectTextNodes();
@@ -119,10 +119,11 @@ function translateVisibleText() {
 
 function install() {
   applyDirection();
+  requestAnimationFrame(() => requestAnimationFrame(applyDirection));
   makePicker();
   translateVisibleText();
   observer = new MutationObserver(() => {
-    if (activeLanguage !== 'en') translateVisibleText();
+    translateVisibleText();
   });
   observer.observe(document.body, { childList:true, subtree:true, characterData:true });
   const originalFetch = window.fetch.bind(window);
