@@ -3,7 +3,7 @@ import { RTL_LANGUAGES } from './languages';
 type TranslationResponse = { translations?: string[] };
 const STORAGE_KEY = 'ipaniclab.language';
 const CACHE_PREFIX = 'ipaniclab.translation.';
-const originals = new WeakMap<Text, string>();
+let originals = new WeakMap<Text, string>();
 let activeLanguage = localStorage.getItem(STORAGE_KEY) || 'ar';
 let pending = false;
 let observer: MutationObserver | null = null;
@@ -90,6 +90,12 @@ function setLanguage(language: string) {
   activeLanguage = language || 'ar';
   try { localStorage.setItem(STORAGE_KEY, activeLanguage); } catch {}
   applyDirection();
+  // Arabic is rendered natively by React; don't overwrite it with an old cached English baseline.
+  if (activeLanguage === 'ar') {
+    originals = new WeakMap<Text, string>();
+    return;
+  }
+  // For English and other languages, restore the original English strings before translating.
   restoreOriginalText();
   translateVisibleText();
 }
