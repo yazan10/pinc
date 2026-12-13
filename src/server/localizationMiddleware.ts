@@ -22,7 +22,7 @@ async function translateDiagnosis(diagnosis: any, languageCode: string): Promise
   const visit = (value: any) => {
     if (!value || typeof value !== 'object') return;
     for (const [key, child] of Object.entries(value)) {
-      if (typeof child === 'string' && /\\p{L}/u.test(child) && !/^(?:[A-Z0-9_:-]{2,}|https?:\\/\\/)/.test(child)) {
+      if (typeof child === 'string' && /\p{L}/u.test(child) && !/^(?:[A-Z0-9_:-]{2,}|https?:\/\/)/.test(child)) {
         leaves.push({ parent: value, key, value: child });
       } else if (child && typeof child === 'object') visit(child);
     }
