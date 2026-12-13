@@ -1,5 +1,13 @@
 {
   "language": "Language",
+  "search": "Search languages",
   "translating": "Loading translation…",
-  "translationError": "Translation unavailable; showing original text."
+  "translationError": "Translation unavailable; showing original text.",
+  "navAnalyzer": "Log Analyzer",
+  "navCodes": "Common Errors",
+  "navSensors": "Sensor Map",
+  "navSupport": "Tech Support",
+  "navHistory": "History",
+  "uploadBtn": "Upload Log (.ips)",
+  "analyzeBtn": "Analyze Log & Diagnose"
 }
