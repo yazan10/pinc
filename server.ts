@@ -5,6 +5,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { createServer as createViteServer } from 'vite';
 import { createApiRouter } from './src/server/apiRouter.js';
+import { createLocalizationMiddleware } from './src/server/localizationMiddleware.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -15,6 +16,9 @@ async function startServer() {
   const app = express();
   const httpServer = createHttpServer(app);
   app.use(express.json({ limit: '2mb' }));
+
+  // Localize UI text and AI diagnostic responses before the core API router.
+  app.use('/api', createLocalizationMiddleware());
 
   // Mount Internal & AI Auto-Failover API Router
   app.use('/api', createApiRouter());
