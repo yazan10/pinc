@@ -5,7 +5,7 @@ const API_KEY = process.env.OPENCODE_API_KEY || 'public';
 
 async function askTranslator(system: string, payload: unknown): Promise<any> {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 18000);
+  const timeout = setTimeout(() => controller.abort(), 4500);
   try {
     const response = await fetch(OPENCODE_URL, {
       method: 'POST',
